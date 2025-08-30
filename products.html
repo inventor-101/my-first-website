@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - Pizzy Building Materials Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Our Products</h2>
+  <button onclick="addToCart('i dont understand', 200000)"> hello this is me</button>
+
+  <div class="product">
+    <img src="https://www.shutterstock.com/image-photo/building-materials-hardware-store-shelving-goods-1711741069" alt="Cement Bags">
+    <p>Cement - ₦3,500</p>
+    <button onclick="addToCart('Cement', 3500)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://stock.adobe.com/images/large-selection-of-building-materials-are-sold-in-a-hardware-store-warehouse-for-wholesale-and-retail-trade-in-building-materials-goods-for-construction-and-repair-minsk-belarus-april-2022/498354255" alt="Tiles Display">
+    <p>Tiles - ₦6,000</p>
+    <button onclick="addToCart('Tiles', 6000)">Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <img src="https://www.istockphoto.com/photos/building-materials-shop" alt="Roofing Sheets">
+    <p>Roofing Sheets - ₦8,000</p>
+    <button onclick="addToCart('Roofing Sheets', 8000)">Add to Cart</button>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    function addToCart(item, price) {
+      cart.push({ item, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(item + " added to cart!");
+    }
+  </script>
+</body>
+</html>

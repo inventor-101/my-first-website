@@ -1,0 +1,14 @@
+<body>
+    <h2>Your Cart</h2>
+    <ul id="cartList"></ul>
+    <script>
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartList = document.getElementById('cartList');
+      cart.forEach(product => {
+        const li = document.createElement('li');
+        li.textContent = `${product.item} - ₦${product.price}`;
+        cartList.appendChild(li);
+      });
+    </script>
+  </body>
+  
